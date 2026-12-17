@@ -1,0 +1,857 @@
+{
+  "info": {
+    "_postman_id": "0d78d98b-d85e-4da6-97b2-120bfe4c7362",
+    "name": "project #1 - SOAP Project ISBN Checker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31291358",
+    "_collection_link": "https://go.postman.co/collection/31291358-0d78d98b-d85e-4da6-97b2-120bfe4c7362?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TC #1 - Positive - Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\r\n      <sISBN>978-0-306-40615-7</sISBN>\r\n    </IsValidISBN13>\r\n  </soap:Body>\r\n</soap:Envelope>\r\n",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "webservices.daehosting.com/services/isbnservice.wso",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC #2 - Negative - Invalid ISBN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>abc</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "webservices.daehosting.com/services/isbnservice.wso",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC #3 - Input: -1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>-1</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>-1</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #4 - Input: nirmala",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>nirmala</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>nirmala</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #5 - Input: nirmala123",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>nirmala123</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>nirmala123</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #6 - Input: !@#$%^&amp;*123nimi",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>!@#$%^&amp;*123nimi</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>!@#$%^&amp;*123nimi</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #7 - Input: 0",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>0</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>0</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #8 - Input: blank",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN></sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN></sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #9 - Input: null",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>null</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>null</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #10 - Input: 1234565432345675432345566",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>1234565432345675432345566</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>1234565432345675432345566</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #11 - Input: %%%nirmala%%%",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>%%%nirmala%%%</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>%%%nirmala%%%</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #12 - Input: 0X2345465767",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>0X2345465767</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>0X2345465767</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #13 - Input: NIRMALA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>NIRMALA</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>NIRMALA</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC #14 - Invalid ISBN13 - Wrong length (12 digits)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>978030640615</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>978030640615</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #15 - Invalid ISBN13 - Wrong length (14 digits)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>97803064061599</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>97803064061599</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #16 - Invalid ISBN13 - Wrong check digit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>9780306406158</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>9780306406158</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #17 - Invalid ISBN13 - All zeros",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>0000000000000</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>0000000000000</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #18 - Invalid ISBN13 - Spaces in between",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>978 0306 406157</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>978 0306 406157</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #19 - Invalid ISBN13 - Hyphens included",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>978-0-306-40615-7</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>978-0-306-40615-7</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #20 - Invalid ISBN13 - SQL Injection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>' OR 1=1 --</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>' OR 1=1 --</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #21 - Invalid ISBN13 - XML Injection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>&lt;test&gt;123&lt;/test&gt;</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>&lt;test&gt;123&lt;/test&gt;</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #22 - Invalid ISBN13 - Negative number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>-9780306406157</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>-9780306406157</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    },
+    {
+      "name": "TC #23 - Invalid ISBN13 - Decimal number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\\n      <sISBN>978030640615.7</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+          "protocol": "http",
+          "host": [
+            "webservices",
+            "daehosting",
+            "com"
+          ],
+          "path": [
+            "services",
+            "isbnservice.wso"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://webservices.daehosting.com/services/isbnservice.wso\" -H \"Content-Type: text/xml; charset=utf-8\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\\n  <soap:Body>\\n    <IsValidISBN13 xmlns=\\\"http://webservices.daehosting.com/ISBN\\\">\\n      <sISBN>978030640615.7</sISBN>\\n    </IsValidISBN13>\\n  </soap:Body>\\n</soap:Envelope>\""
+      },
+      "response": []
+    }
+  ]
+}
